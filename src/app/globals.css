@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-grotesk);
+
+  --color-ink: #05080d;
+  --color-surface: #0a1018;
+  --color-surface-2: #0e1622;
+  --color-line: #1a2635;
+  --color-accent: #5eead4;
+  --color-accent-dim: #14b8a6;
+  --color-muted: #90a1b5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-ink);
+    color: #cdd7e3;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Faint instrument-grid backdrop, faded out towards the middle of the page. */
+.backdrop-grid {
+  background-image:
+    linear-gradient(to right, rgba(94, 234, 212, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(94, 234, 212, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 75% 55% at 50% 0%,
+    #000 25%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    ellipse 75% 55% at 50% 0%,
+    #000 25%,
+    transparent 78%
+  );
+}
+
+.accent-glow {
+  background: radial-gradient(
+    500px circle at 50% 50%,
+    rgba(45, 212, 191, 0.16),
+    transparent 70%
+  );
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, #ffffff 20%, #5eead4 55%, #6ee7b7 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hairline {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    var(--color-line) 15%,
+    var(--color-line) 85%,
+    transparent
+  );
+}
+
+/* Scroll reveal — driven by the Reveal client component. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal][data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal],
+  [data-reveal][data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
