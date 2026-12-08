@@ -48,33 +48,33 @@ export default function SiteHeader() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled || open
-          ? "border-b border-line/80 bg-ink/85 backdrop-blur-xl"
+          ? "border-b border-line bg-ink/90 backdrop-blur-md"
           : "border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-[68px] max-w-5xl items-center justify-between px-5 sm:px-8">
         <a
           href="#top"
-          className="group flex items-center gap-3"
+          className="group flex items-center gap-2.5"
           onClick={() => setOpen(false)}
         >
-          <span className="grid size-9 place-items-center rounded-md border border-line bg-surface font-mono text-sm text-accent transition-colors group-hover:border-accent/50">
-            Y
+          <span className="grid size-9 place-items-center rounded-full border border-line bg-surface font-display text-sm font-semibold text-accent shadow-[0_2px_0_var(--color-line)] transition-transform group-hover:-rotate-6">
+            YB
           </span>
-          <span className="hidden font-mono text-[11px] tracking-[0.22em] text-muted uppercase sm:block">
+          <span className="font-hand hidden text-2xl leading-none text-deep sm:block">
             {profile.name}
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-0.5 md:flex">
           {links.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
-              className={`rounded-md px-3 py-2 font-mono text-[11px] tracking-[0.18em] uppercase transition-colors ${
+              className={`rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors ${
                 active === link.id
-                  ? "text-accent"
-                  : "text-muted hover:text-white"
+                  ? "bg-surface text-accent shadow-[0_1px_0_var(--color-line)]"
+                  : "text-muted hover:text-deep"
               }`}
             >
               {link.label}
@@ -88,9 +88,9 @@ export default function SiteHeader() {
               href={profile.github}
               target="_blank"
               rel="noreferrer"
-              className="hidden rounded-md border border-line px-3.5 py-2 font-mono text-[11px] tracking-[0.18em] text-white/80 uppercase transition-colors hover:border-accent/50 hover:text-accent sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-[13px] font-medium text-deep shadow-[0_2px_0_var(--color-line)] transition-transform hover:-translate-y-0.5 sm:inline-flex"
             >
-              GitHub
+              GitHub <span aria-hidden className="text-accent">↗</span>
             </a>
           ) : null}
 
@@ -99,21 +99,21 @@ export default function SiteHeader() {
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((value) => !value)}
-            className="grid size-9 place-items-center rounded-md border border-line text-white/80 md:hidden"
+            className="grid size-9 place-items-center rounded-full border border-line bg-surface text-deep md:hidden"
           >
             <span className="relative block h-3 w-4">
               <span
-                className={`absolute left-0 block h-px w-4 bg-current transition-transform duration-300 ${
+                className={`absolute left-0 block h-0.5 w-4 rounded bg-current transition-transform duration-300 ${
                   open ? "top-1.5 rotate-45" : "top-0"
                 }`}
               />
               <span
-                className={`absolute left-0 top-1.5 block h-px w-4 bg-current transition-opacity duration-200 ${
+                className={`absolute top-1.5 left-0 block h-0.5 w-4 rounded bg-current transition-opacity duration-200 ${
                   open ? "opacity-0" : "opacity-100"
                 }`}
               />
               <span
-                className={`absolute left-0 block h-px w-4 bg-current transition-transform duration-300 ${
+                className={`absolute left-0 block h-0.5 w-4 rounded bg-current transition-transform duration-300 ${
                   open ? "top-1.5 -rotate-45" : "top-3"
                 }`}
               />
@@ -123,16 +123,16 @@ export default function SiteHeader() {
       </div>
 
       {open ? (
-        <nav className="border-t border-line/70 bg-ink/95 px-5 pb-6 pt-2 md:hidden">
+        <nav className="border-t border-line bg-ink px-5 pt-2 pb-6 md:hidden">
           {links.map((link) => (
             <a
               key={link.id}
               href={`#${link.id}`}
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between border-b border-line/50 py-3 font-mono text-xs tracking-[0.2em] text-white/80 uppercase last:border-0"
+              className="flex items-center justify-between border-b border-line/70 py-3 text-sm font-medium text-deep last:border-0"
             >
               {link.label}
-              <span className="text-accent/60">↗</span>
+              <span className="text-accent/70">↗</span>
             </a>
           ))}
         </nav>

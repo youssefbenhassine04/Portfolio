@@ -1,142 +1,161 @@
+import type { CSSProperties } from "react";
 import { profile } from "@/content/profile";
 import Reveal from "./Reveal";
 
-const facts = [
-  { label: "based in", value: profile.location },
-  { label: "studying", value: "Internet of Things" },
-  { label: "at", value: "ISITCom" },
-  { label: "focus", value: "AI · embedded · security" },
+const stickers = [
+  { dot: "bg-sun", text: "based in Tunisia" },
+  { dot: "bg-teal", text: "ISITCom · IoT" },
+  { dot: "bg-lilac", text: "AI · embedded · security" },
+  { dot: "bg-accent", text: "open to 2026/2027 internships" },
 ];
+
+const [firstName, ...surnameParts] = profile.name.split(" ");
+const surname = surnameParts.join(" ");
+
+function letters(word: string, offset: number) {
+  return [...word].map((char, index) => (
+    <span
+      key={`${char}-${index}`}
+      className="hero-letter"
+      style={{ "--i": offset + index } as CSSProperties}
+    >
+      {char === " " ? "\u00A0" : char}
+    </span>
+  ));
+}
 
 export default function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28"
+      className="relative flex min-h-svh items-center overflow-hidden pt-24 pb-14 sm:pt-28"
     >
       <div
         aria-hidden
-        className="backdrop-grid pointer-events-none absolute inset-0"
+        className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[420px]"
       />
       <div
         aria-hidden
-        className="accent-glow pointer-events-none absolute -top-48 left-1/2 h-[460px] w-[900px] -translate-x-1/2"
+        className="float-slow pointer-events-none absolute -top-24 left-[6%] size-64 rounded-full bg-sun/25 blur-3xl sm:size-80"
+      />
+      <div
+        aria-hidden
+        className="float-slow pointer-events-none absolute top-16 right-[4%] size-56 rounded-full bg-teal/20 blur-3xl sm:size-72"
+        style={{ animationDelay: "-3s" }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-0 left-1/2 h-64 w-[38rem] -translate-x-1/2 rounded-full bg-lilac/10 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-          <Reveal>
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/70 py-1.5 pr-4 pl-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
-              </span>
-              Open to 2026/2027 internships
-            </div>
+      <div className="relative mx-auto w-full max-w-4xl px-5 text-center sm:px-8">
+        <Reveal>
+          <span className="inline-flex -rotate-1 items-center gap-2 rounded-full border border-teal/30 bg-teal/10 px-4 py-1.5 text-[11px] font-semibold tracking-[0.14em] text-teal uppercase">
+            <span className="relative flex size-1.5">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-teal opacity-60" />
+              <span className="relative inline-flex size-1.5 rounded-full bg-teal" />
+            </span>
+            Open to internships
+          </span>
+        </Reveal>
 
-            <h1 className="mt-7 text-5xl leading-[0.95] font-semibold tracking-tight text-white sm:text-6xl md:text-7xl">
-              <span className="block font-mono text-xs font-normal tracking-[0.3em] text-muted uppercase">
-                Hello — I&apos;m
-              </span>
-              <span className="mt-4 block">
-                {profile.name}
-                <span className="text-accent">.</span>
-              </span>
-              <span className="text-gradient mt-2 block text-2xl leading-snug font-medium sm:text-3xl md:text-4xl">
-                IoT &amp; software engineering student.
-              </span>
-            </h1>
+        <Reveal delay={60}>
+          <p className="font-hand mt-8 text-3xl text-accent">hello, I&apos;m</p>
 
-            <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-zinc-300/90">
-              I like the space where code meets hardware: sensor data,
-              machine-learning models, and the networks that carry it all.
-              Currently studying IoT at ISITCom in Tunisia.
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href="#projects"
-                className="group inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-medium text-ink transition hover:bg-white"
+          <h1 className="font-display mt-1 text-[clamp(3rem,11vw,6.75rem)] leading-[0.92] font-semibold tracking-[-0.035em] text-deep">
+            <span className="sr-only">{profile.name}</span>
+            <span aria-hidden className="block">
+              {letters(firstName, 0)}
+            </span>
+            <span
+              aria-hidden
+              className="relative inline-block text-accent"
+            >
+              {letters(surname, firstName.length)}
+              <svg
+                viewBox="0 0 340 26"
+                preserveAspectRatio="none"
+                className="absolute -bottom-1 left-0 h-3 w-full text-sun sm:-bottom-2 sm:h-4"
+                fill="none"
               >
-                View projects
-                <span className="transition-transform group-hover:translate-x-0.5">
-                  →
-                </span>
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-md border border-line bg-surface/50 px-5 py-3 text-sm text-white/85 transition hover:border-accent/50 hover:text-accent"
-              >
-                Get in touch
-              </a>
-            </div>
+                <path
+                  className="flourish-path"
+                  pathLength={1}
+                  d="M6 16c54-9 106 5 160-2s104-6 158 1"
+                  stroke="currentColor"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                />
+                <path
+                  className="flourish-path"
+                  pathLength={1}
+                  d="M310 12c14 4 20 10 11 15"
+                  stroke="currentColor"
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+                <path
+                  className="flourish-spark"
+                  d="M332 -2l2.6 6.2 6.4 2.6-6.4 2.6L332 15.6l-2.6-6.2L323 6.8l6.4-2.6z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+          </h1>
+        </Reveal>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
-              <span>{profile.location}</span>
-              <span className="hidden h-3 w-px bg-line sm:block" />
-              <span>ISITCom</span>
-              <span className="hidden h-3 w-px bg-line sm:block" />
-              <span>EN / FR</span>
-            </div>
-          </Reveal>
+        <Reveal delay={260}>
+          <p className="font-display mx-auto mt-9 max-w-xl text-xl leading-snug text-deep/85 sm:text-2xl">
+            IoT &amp; software engineering student at{" "}
+            <span className="marker font-semibold">ISITCom</span>, Tunisia.
+          </p>
 
-          <Reveal delay={120}>
-            <div className="relative">
-              <div
+          <p className="mx-auto mt-5 max-w-xl text-[15px] leading-[1.8] text-muted">
+            I like the space where code meets hardware: sensor data, small
+            machine-learning models, and the networks that carry it all. Most of
+            what I know comes from coursework and from projects I break and
+            rebuild.
+          </p>
+        </Reveal>
+
+        <Reveal delay={320}>
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_4px_0_var(--color-accent-dim)] transition-transform duration-200 hover:translate-y-[2px] hover:shadow-[0_2px_0_var(--color-accent-dim)]"
+            >
+              See my projects
+              <span
                 aria-hidden
-                className="absolute -inset-6 -z-10 rounded-[2rem] bg-accent/5 blur-2xl"
-              />
-              <div className="overflow-hidden rounded-xl border border-line bg-surface/80 shadow-2xl shadow-black/40 backdrop-blur">
-                <div className="flex items-center justify-between border-b border-line/80 px-5 py-3">
-                  <div className="flex items-center gap-1.5">
-                    <span className="size-2 rounded-full bg-zinc-600" />
-                    <span className="size-2 rounded-full bg-zinc-600" />
-                    <span className="size-2 rounded-full bg-accent/70" />
-                  </div>
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
-                    system.profile
-                  </span>
-                </div>
+                className="transition-transform group-hover:translate-x-0.5"
+              >
+                →
+              </span>
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-deep shadow-[0_4px_0_var(--color-line)] transition-transform duration-200 hover:translate-y-[2px] hover:shadow-[0_2px_0_var(--color-line)]"
+            >
+              Say hello
+            </a>
+          </div>
+        </Reveal>
 
-                <dl className="px-5 font-mono text-xs">
-                  {facts.map((fact) => (
-                    <div
-                      key={fact.label}
-                      className="flex items-baseline gap-4 border-b border-line/50 py-3 last:border-0"
-                    >
-                      <dt className="w-24 shrink-0 text-[10px] tracking-[0.14em] text-muted/70 uppercase">
-                        {fact.label}
-                      </dt>
-                      <dd className="text-zinc-200">{fact.value}</dd>
-                    </div>
-                  ))}
-                  <div className="flex items-baseline gap-4 py-3">
-                    <dt className="w-24 shrink-0 text-[10px] tracking-[0.14em] text-muted/70 uppercase">
-                      status
-                    </dt>
-                    <dd className="flex items-center gap-2 text-accent">
-                      <span className="size-1.5 rounded-full bg-accent" />
-                      learning, building, shipping
-                    </dd>
-                  </div>
-                </dl>
-
-                <div className="border-t border-line/80 bg-surface-2/60 px-5 py-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {profile.focus.slice(0, 4).map((item) => (
-                      <span
-                        key={item}
-                        className="rounded border border-line/80 px-2 py-1 font-mono text-[10px] tracking-wide text-muted"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
+        <Reveal delay={380}>
+          <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-3">
+            {stickers.map((sticker, index) => (
+              <li
+                key={sticker.text}
+                className={`paper flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-deep/80 ${
+                  index % 2 === 0 ? "-rotate-1" : "rotate-1"
+                }`}
+              >
+                <span className={`size-2 rounded-full ${sticker.dot}`} />
+                {sticker.text}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

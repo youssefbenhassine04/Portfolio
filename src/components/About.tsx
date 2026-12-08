@@ -2,10 +2,12 @@ import { profile } from "@/content/profile";
 import Reveal from "./Reveal";
 import SectionHeading from "./SectionHeading";
 
+const dotColors = ["bg-accent", "bg-teal", "bg-sun", "bg-lilac"];
+
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="about" className="scroll-mt-24 py-16 sm:py-24">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
             index="01"
@@ -15,9 +17,9 @@ export default function About() {
           />
         </Reveal>
 
-        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
           <Reveal>
-            <div className="space-y-5 text-[15px] leading-[1.85] text-zinc-300/90">
+            <div className="space-y-4 text-[15px] leading-[1.85] text-deep/80">
               <p>{profile.summaryLong}</p>
               <p>
                 Most of what I know comes from coursework at ISITCom and from
@@ -31,20 +33,16 @@ export default function About() {
                 devices that collect the data.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-6">
+              <div className="mt-7 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-6">
                 <div>
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-muted/70 uppercase">
-                    Languages
-                  </p>
-                  <p className="mt-2 text-sm text-white/90">
+                  <p className="label text-muted/80">Languages</p>
+                  <p className="mt-2 text-sm font-medium text-deep">
                     {profile.languages.join(" · ")}
                   </p>
                 </div>
                 <div>
-                  <p className="font-mono text-[10px] tracking-[0.2em] text-muted/70 uppercase">
-                    Currently
-                  </p>
-                  <p className="mt-2 text-sm text-white/90">
+                  <p className="label text-muted/80">Currently</p>
+                  <p className="mt-2 text-sm font-medium text-deep">
                     TinyML &amp; embedded ML
                   </p>
                 </div>
@@ -53,28 +51,30 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="rounded-xl border border-line bg-surface/60 p-6 sm:p-7">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">
-                Where I&apos;m heading
+            <div className="paper paper-lift relative rounded-2xl p-6 sm:p-7">
+              <span
+                aria-hidden
+                className="absolute -top-2.5 left-6 h-5 w-16 -rotate-3 rounded-[2px] bg-sun/40"
+              />
+              <p className="font-hand text-2xl text-teal">
+                where I&apos;m heading
               </p>
-              <ul className="mt-5">
+              <ul className="mt-3">
                 {profile.focus.map((item, index) => (
                   <li
                     key={item}
-                    className="group flex items-center gap-4 border-b border-line/60 py-3 last:border-0"
+                    className="flex items-center gap-3 border-b border-line/70 py-2.5 last:border-0"
                   >
-                    <span className="font-mono text-[10px] text-muted/60">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-sm text-zinc-200 transition-colors group-hover:text-accent">
-                      {item}
-                    </span>
+                    <span
+                      className={`size-2 shrink-0 rounded-full ${dotColors[index % dotColors.length]}`}
+                    />
+                    <span className="text-sm text-deep/85">{item}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-5 border-t border-line/60 pt-4 text-xs leading-relaxed text-muted">
-                Long term: a master&apos;s in AI and robotics, and work that
-                puts intelligence close to the device.
+              <p className="mt-4 border-t border-line/70 pt-4 text-xs leading-relaxed text-muted">
+                Long term: a master&apos;s in AI and robotics, and work that puts
+                intelligence close to the device.
               </p>
             </div>
           </Reveal>

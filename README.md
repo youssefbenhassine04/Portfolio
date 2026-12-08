@@ -29,11 +29,19 @@ Still to fill in (left empty on purpose so nothing is invented):
 
 Language levels are listed without a CEFR level on purpose.
 
+## ## Photos
+
+The strip under Skills uses three Unsplash-licensed photographs as atmosphere
+(credited on the page). To use your own, drop files into `public/photos/` and
+update the `photos` array in `src/components/Snapshots.tsx` — `src`, `alt`,
+`caption`, `credit` and the starting rotation.
+
 ## Structure
 
 ```
 src/
   app/            layout, page, global theme
-  components/     Hero, About, Skills, Projects, Education, Contact, Header, Footer
+  components/     Hero, About, Skills, Snapshots, Projects, Education, Contact, Header, Footer
   content/        profile.ts — single source of truth for all text
+public/photos/    gallery images
 ```

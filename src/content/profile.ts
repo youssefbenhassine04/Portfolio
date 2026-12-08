@@ -28,7 +28,8 @@ export type Project = {
 };
 
 export const profile = {
-  name: "Youssef",
+  name: "Youssef Ben Hassine",
+  shortName: "Youssef",
   role: "IoT & Software Engineering Student",
   location: "Tunisia",
   institution:
@@ -45,7 +46,7 @@ export const profile = {
   // TODO: add these, then they appear in the contact section.
   email: "",
   linkedin: "",
-  // From the CV reference — confirm this is your account before publishing.
+  // Confirmed by Youssef (github.com/youssefbenhassine04).
   github: "https://github.com/youssefbenhassine04",
 
   summaryShort:

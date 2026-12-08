@@ -1,17 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-fraunces);
+  --font-hand: var(--font-caveat);
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-grotesk);
 
-  --color-ink: #05080d;
-  --color-surface: #0a1018;
-  --color-surface-2: #0e1622;
-  --color-line: #1a2635;
-  --color-accent: #5eead4;
-  --color-accent-dim: #14b8a6;
-  --color-muted: #90a1b5;
+  /* Warm paper base */
+  --color-ink: #fdf6ea;
+  --color-surface: #fffdf8;
+  --color-surface-2: #f8ebd8;
+  --color-line: #e8d5ba;
+  --color-deep: #2b2118;
+
+  /* Happy accents */
+  --color-accent: #dc4f27; /* coral */
+  --color-accent-dim: #b23c1a;
+  --color-sun: #f0b31c; /* sunflower */
+  --color-teal: #0f8a7a;
+  --color-lilac: #7a6af2;
+
+  --color-muted: #826b55;
 }
 
 @layer base {
@@ -22,77 +31,162 @@
 
   body {
     background-color: var(--color-ink);
-    color: #cdd7e3;
+    background-image:
+      radial-gradient(52rem 36rem at 8% -8%, rgba(240, 179, 28, 0.22), transparent 62%),
+      radial-gradient(46rem 32rem at 96% 2%, rgba(15, 138, 122, 0.16), transparent 62%),
+      radial-gradient(40rem 30rem at 50% 104%, rgba(122, 106, 242, 0.12), transparent 64%);
+    color: #3a2d21;
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-ink);
+    background: rgba(240, 179, 28, 0.5);
+    color: var(--color-deep);
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-display), var(--font-sans), sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+    letter-spacing: -0.015em;
+    font-variation-settings: "SOFT" 20, "WONK" 1;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 }
 
-/* Faint instrument-grid backdrop, faded out towards the middle of the page. */
-.backdrop-grid {
-  background-image:
-    linear-gradient(to right, rgba(94, 234, 212, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(94, 234, 212, 0.07) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(
-    ellipse 75% 55% at 50% 0%,
-    #000 25%,
-    transparent 78%
-  );
-  mask-image: radial-gradient(
-    ellipse 75% 55% at 50% 0%,
-    #000 25%,
-    transparent 78%
-  );
+/* Small uppercase label, set in the humanist sans instead of a terminal mono. */
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.accent-glow {
-  background: radial-gradient(
-    500px circle at 50% 50%,
-    rgba(45, 212, 191, 0.16),
-    transparent 70%
-  );
+/* Warm paper card with a soft offset shadow, like a print pinned to a board. */
+.paper {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-line);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 10px 30px -24px rgba(90, 55, 20, 0.55);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
-.text-gradient {
-  background: linear-gradient(100deg, #ffffff 20%, #5eead4 55%, #6ee7b7 90%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.paper-lift:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 22px 40px -26px rgba(90, 55, 20, 0.55);
 }
 
-.hairline {
+/* Pale tinted full-width band used to alternate sections. */
+.band {
+  background-color: rgba(248, 235, 216, 0.55);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgba(130, 107, 85, 0.28) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 50% 30%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 70% 65% at 50% 30%, #000 20%, transparent 80%);
+}
+
+/* Highlighter sweep behind a word. */
+.marker {
   background-image: linear-gradient(
-    to right,
-    transparent,
-    var(--color-line) 15%,
-    var(--color-line) 85%,
-    transparent
+    100deg,
+    rgba(240, 179, 28, 0.55) 0%,
+    rgba(240, 179, 28, 0.45) 62%,
+    rgba(255, 255, 255, 0) 100%
   );
+  background-repeat: no-repeat;
+  background-size: 100% 42%;
+  background-position: 0 72%;
+  padding-inline: 0.06em;
+}
+
+/* Signature-style name: letters rise in, then the flourish draws itself. */
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.32em) rotate(1.5deg);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+.hero-letter {
+  display: inline-block;
+  animation: letter-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 40ms + 120ms);
+}
+
+@keyframes flourish-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flourish-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: flourish-draw 1.15s cubic-bezier(0.65, 0, 0.35, 1) 0.85s forwards;
+}
+
+@keyframes spark-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-20deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.15) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.flourish-spark {
+  opacity: 0;
+  transform-origin: center;
+  animation: spark-pop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) 1.7s forwards;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+.float-slow {
+  animation: float-slow 9s ease-in-out infinite;
 }
 
 /* Scroll reveal — driven by the Reveal client component. */
 [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(18px);
   transition:
     opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -113,5 +207,25 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .paper,
+  .paper-lift:hover {
+    transition: none;
+    transform: none;
+  }
+
+  .hero-letter,
+  .flourish-spark,
+  .float-slow {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .flourish-path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

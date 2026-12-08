@@ -34,13 +34,15 @@ const principles = [
   },
 ];
 
+const dotColors = ["bg-accent", "bg-teal", "bg-sun", "bg-lilac"];
+
 export default function Education() {
   return (
     <section
       id="education"
-      className="scroll-mt-24 border-t border-line/60 py-20 sm:py-28"
+      className="band scroll-mt-24 py-16 sm:py-24"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
             index="04"
@@ -50,18 +52,16 @@ export default function Education() {
           />
         </Reveal>
 
-        <div className="grid gap-5 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
           <Reveal>
-            <div className="relative h-full overflow-hidden rounded-xl border border-line bg-surface/60 p-7">
+            <div className="paper relative h-full overflow-hidden rounded-2xl p-6 sm:p-7">
               <div
                 aria-hidden
-                className="absolute -top-20 -right-20 size-52 rounded-full bg-accent/5 blur-3xl"
+                className="pointer-events-none absolute -top-16 -right-16 size-48 rounded-full bg-sun/20 blur-2xl"
               />
               <div className="relative">
-                <p className="font-mono text-[10px] tracking-[0.2em] text-accent uppercase">
-                  Undergraduate · Tunisia
-                </p>
-                <h3 className="mt-4 text-2xl font-semibold text-white">
+                <p className="label text-teal">Undergraduate · Tunisia</p>
+                <h3 className="font-display mt-3 text-2xl font-semibold text-deep">
                   ISITCom
                 </h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
@@ -69,52 +69,62 @@ export default function Education() {
                   Communication — Internet of Things track.
                 </p>
 
-                <dl className="mt-7 space-y-3 border-t border-line/70 pt-6">
+                <dl className="mt-6 space-y-2.5 border-t border-line/80 pt-5">
                   {rows.slice(1).map((row) => (
                     <div
                       key={row.label}
                       className="flex flex-wrap items-baseline gap-x-4 gap-y-1"
                     >
-                      <dt className="w-24 shrink-0 font-mono text-[10px] tracking-[0.14em] text-muted/70 uppercase">
+                      <dt className="label w-24 shrink-0 text-muted/80">
                         {row.label}
                       </dt>
-                      <dd className="max-w-[26rem] text-sm text-zinc-200">
+                      <dd className="max-w-[26rem] text-sm text-deep/85">
                         {row.value}
                       </dd>
                     </div>
                   ))}
                 </dl>
 
-                <div className="mt-7 flex flex-wrap gap-1.5 border-t border-line/70 pt-5">
-                  {["Programming", "Networks", "Databases", "Electronics", "IoT"].map(
-                    (course) => (
-                      <span
-                        key={course}
-                        className="rounded border border-line/80 px-2 py-1 font-mono text-[10px] text-muted"
-                      >
-                        {course}
-                      </span>
-                    ),
-                  )}
+                <div className="mt-6 flex flex-wrap gap-1.5 border-t border-line/80 pt-4">
+                  {[
+                    "Programming",
+                    "Networks",
+                    "Databases",
+                    "Electronics",
+                    "IoT",
+                  ].map((course) => (
+                    <span
+                      key={course}
+                      className="rounded-md border border-line bg-surface-2/60 px-2 py-1 text-[11px] font-medium text-deep/70"
+                    >
+                      {course}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
           </Reveal>
 
           <Reveal delay={100}>
-            <div className="h-full rounded-xl border border-line bg-ink/40 p-7">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
-                How I work
-              </p>
-              <ul className="mt-5 divide-y divide-line/60">
-                {principles.map((item) => (
-                  <li key={item.title} className="py-4 first:pt-0 last:pb-0">
-                    <h4 className="text-sm font-medium text-white">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                      {item.body}
-                    </p>
+            <div className="h-full rounded-2xl border border-line/80 bg-surface/60 p-6 sm:p-7">
+              <p className="font-hand text-2xl text-accent">how I work</p>
+              <ul className="mt-3 divide-y divide-line/70">
+                {principles.map((item, index) => (
+                  <li
+                    key={item.title}
+                    className="flex gap-3 py-3.5 first:pt-2 last:pb-0"
+                  >
+                    <span
+                      className={`mt-1.5 size-2 shrink-0 rounded-full ${dotColors[index % dotColors.length]}`}
+                    />
+                    <div>
+                      <h4 className="text-sm font-semibold text-deep">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1 text-[13px] leading-relaxed text-muted">
+                        {item.body}
+                      </p>
+                    </div>
                   </li>
                 ))}
               </ul>
